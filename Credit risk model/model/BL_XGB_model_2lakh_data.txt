@@ -1,0 +1,91 @@
+--- PD Model run (XGBoost): 2026-03-25T13:37:13.761251 ---
+Column diagnostics (top 100):
+                column   dtype  missing_count  missing_pct
+    B_CRIF_SCORE_VALUE float64         119768      59.8840
+     MFI_OTHER_BALANCE float64          91599      45.7995
+         B_SCORE_VALUE float64          80232      40.1160
+PASTDUE_ACCOUNT_AMOUNT float64          13627       6.8135
+     DEPENDANT_MEMBERS float64            223       0.1115
+     Debt/Income ratio float64             47       0.0235
+     B_WRITEOFF_AMOUNT   int64              0       0.0000
+              CB_Score float64              0       0.0000
+         OTHER_BALANCE   int64              0       0.0000
+           OWN_BALANCE   int64              0       0.0000
+OWN_INSTALLMENT_AMOUNT   int64              0       0.0000
+  OWN_DISBURSED_AMOUNT   int64              0       0.0000
+ PASTDUE_ACCOUNT_COUNT   int64              0       0.0000
+OTHER_DISBURSED_AMOUNT   int64              0       0.0000
+  ACTIVE_ACCOUNT_COUNT   int64              0       0.0000
+               Cluster  object              0       0.0000
+B_OTHER_PASTDUE_AMOUNT   int64              0       0.0000
+           LOAN_TENURE  object              0       0.0000
+  B_OUTSTANDING_AMOUNT   int64              0       0.0000
+          TOTAL_INCOME float64              0       0.0000
+            EMI_AMOUNT float64              0       0.0000
+     TOTAL_LOAN_AMOUNT  object              0       0.0000
+            PRODUCT_ID  object              0       0.0000
+            spouse_age  object              0       0.0000
+                 CASTE  object              0       0.0000
+                   AGE  object              0       0.0000
+          TOTAL_INSTAL   int64              0       0.0000
+                 CYCLE   int64              0       0.0000
+         B_MONTHLY_EMI   int64              0       0.0000
+Dropped ID-like cols: ['PRODUCT_ID']
+Model saved at: E:\Vishal_Midland\Projects\Credit_risk_model_March_25\model\BL_XGB_model_2lakh_data.pkl
+#### Classification Report (0.5 Threshold)
+              precision    recall  f1-score       support
+0              0.942807  0.781826  0.854803  32112.000000
+1              0.476030  0.806922  0.598805   7888.000000
+accuracy       0.786775  0.786775  0.786775      0.786775
+macro avg      0.709418  0.794374  0.726804  40000.000000
+weighted avg   0.850758  0.786775  0.804320  40000.000000
+AUC Score: 0.8801
+Confusion Matrix: [[25106, 7006], [1523, 6365]]
+GINI Coefficient: 0.7603
+
+#### Threshold Optimization (Max F1)
+threshold      0.743434
+accuracy       0.858100
+precision_1    0.680542
+recall_1       0.528524
+f1_score       0.851074
+
+#### Lift / Decile Table
+ decile  total  defaults  default_rate   avg_pd     lift
+     10   4000      3140       0.78500 0.909581 3.980730
+      9   4000      1737       0.43425 0.748584 2.202079
+      8   4000      1182       0.29550 0.614138 1.498479
+      7   4000       752       0.18800 0.477866 0.953347
+      6   4000       489       0.12225 0.337903 0.619929
+      5   4000       277       0.06925 0.219052 0.351166
+      4   4000       172       0.04300 0.135725 0.218053
+      3   4000        87       0.02175 0.081631 0.110294
+      2   4000        38       0.00950 0.045699 0.048174
+      1   4000        14       0.00350 0.013862 0.017748
+KS Statistic: 0.5890
+
+#### Top 10 Features by XGBoost Importance
+               feature  importance
+     MFI_OTHER_BALANCE    0.126660
+         B_SCORE_VALUE    0.098468
+PASTDUE_ACCOUNT_AMOUNT    0.088625
+    B_CRIF_SCORE_VALUE    0.081775
+     TOTAL_LOAN_AMOUNT    0.067372
+                 CYCLE    0.058709
+ PASTDUE_ACCOUNT_COUNT    0.056538
+  ACTIVE_ACCOUNT_COUNT    0.040486
+     DEPENDANT_MEMBERS    0.036580
+              CB_Score    0.025628
+
+#### Top 10 SHAP Drivers of Default
+               feature  mean_abs_shap
+             CASTE_GEN       0.730136
+              CB_Score       0.479388
+            spouse_age       0.241611
+B_OTHER_PASTDUE_AMOUNT       0.220916
+  ACTIVE_ACCOUNT_COUNT       0.202468
+         B_MONTHLY_EMI       0.166744
+ PASTDUE_ACCOUNT_COUNT       0.148508
+  B_OUTSTANDING_AMOUNT       0.145819
+PASTDUE_ACCOUNT_AMOUNT       0.129101
+          TOTAL_INCOME       0.128607
